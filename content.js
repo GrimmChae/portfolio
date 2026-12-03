@@ -18,8 +18,8 @@ const MEDIUM = {
 window.SITE = {
 
   /* ---------- 기본 정보 ---------- */
-  name: { ko: "채그림", en: "Chae Geurimm", ja: "チェ・グリム", zh: "Chae Geurimm" },
-  nameLatin: "Chae Geurimm",
+  name: { ko: "채그림", en: "Chae Grimm", ja: "チェ・グリム", zh: "Chae Grimm" },
+  nameLatin: "Chae Grimm",
   email: "grimm1280nn@gmail.com",
   instagram: "acaecaea",          // @ 없이 아이디만
   copyrightYear: "2026",
@@ -110,7 +110,7 @@ window.SITE = {
       "나아가 개인의 망상을 들여다보는 작업은 우리가 당연하게 여겨 온 믿음이 어디에서 비롯되었는지 되묻는 질문으로 확장된다."
     ],
     en: [
-      "Chae Geurimm captures the instant a belief turns into delusion, through lines and dots that crowd the surface and letters that seem legible but never quite are.",
+      "Chae Grimm captures the instant a belief turns into delusion, through lines and dots that crowd the surface and letters that seem legible but never quite are.",
       "The delusion the artist paints is not vague fantasy but a belief that was plainly real until it was checked. In surfaces where plaster breaks away to reveal hidden color, viewers meet both the bitterness and the sweetness of the moment that belief begins to crack.",
       "Looking closely at one person's delusions, the work widens into a question: where do the beliefs we take for granted come from?"
     ],
@@ -120,7 +120,7 @@ window.SITE = {
       "さらに、個人の妄想をのぞき込む作業は、私たちが当然のものとしてきた信念がどこから来たのかを問い直す問いへと広がっていく。"
     ],
     zh: [
-      "Chae Geurimm 通过布满画面的线条与圆点、似乎可读却无法读懂的文字，捕捉信念翻转为妄想的刹那。",
+      "Chae Grimm 通过布满画面的线条与圆点、似乎可读却无法读懂的文字，捕捉信念翻转为妄想的刹那。",
       "艺术家所描绘的妄想并非虚无缥缈的空想，而是在被证实之前一直是确凿现实的信念。石膏剥落、隐藏的色彩随之显露的画面，同时向观众传达出信念出现裂痕那一刻的苦涩与甜蜜。",
       "进而，凝视个人妄想的创作延伸为一个追问：我们视为理所当然的信念，究竟从何而来？"
     ]

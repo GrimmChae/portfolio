@@ -278,7 +278,7 @@
     document.documentElement.lang = HTML_LANG[lang];
     textBindings.forEach(apply);
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
-    document.title = lang === 'ko' ? '채그림 Chae Geurimm' : S.nameLatin;
+    document.title = lang === 'ko' ? '채그림 Chae Grimm' : S.nameLatin;
     if (viewer && viewer.open) fillViewer();
     if (save) {
       store('cg-lang', lang);
@@ -383,7 +383,7 @@
       var n = Math.round(COUNT * Math.min(small ? 34 : 70, Math.max(small ? 16 : 28, W * H / (small ? 13000 : 24000))));
       dots = [];
       for (var i = 0; i < n; i++) {
-        var a = rand(0, 6.2832), sp = rand(0.16, 0.42) * SPEED;
+        var a = rand(0, 6.2832), sp = rand(0.16, 0.42) * SPEED * (reduce.matches ? 0.6 : 1);
         dots.push({ x: rand(0, W), y: rand(0, H), a: a, turn: rand(-0.006, 0.006), sp: sp,
           vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, delay: rand(0, 900) });
       }
@@ -456,18 +456,18 @@
       if (!cover.clientWidth || (cover.clientWidth === W && cover.clientHeight === H)) return;
       size();
       if (oW && oH) dots.forEach(function (d) { d.x *= W / oW; d.y *= H / oH; });
-      if (reduce.matches) draw(performance.now());
     }
     function start() {
       sync();
-      if (running || reduce.matches) return;
+      if (running) return;
       running = true; last = 0;
       window.requestAnimationFrame(tick);
     }
 
     size(); make();
-    if (reduce.matches) { born = -99999; draw(performance.now()); }   // 움직임 줄이기 설정이면 멈춘 점만
-    else start();
+    // 폰에서 '동작 줄이기'를 켠 사람에게도 멈추지 않고, 조금 더 천천히 떠다니게 합니다 (처음에 떠오르는 효과만 생략).
+    if (reduce.matches) born = -99999;
+    start();
 
     function point(e) {
       var rc = cover.getBoundingClientRect();
