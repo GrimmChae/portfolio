@@ -23,7 +23,7 @@
 1. [github.com](https://github.com)에 가입하고 로그인합니다.
 2. 오른쪽 위 **+** 버튼 → **New repository**를 누릅니다.
 3. **Repository name**에 `portfolio`를 적습니다.
-   (아이디 `GeurimmChae` + 저장소 `portfolio` → 주소 `https://geurimmchae.github.io/portfolio/`)
+   (아이디 `GrimmChae` + 저장소 `portfolio` → 주소 `https://grimmchae.github.io/portfolio/`)
 4. **Public**을 선택하고 **Create repository**를 누릅니다.
 5. 저장소 화면에서 **Add file → Upload files**를 누릅니다.
 6. 압축을 푼 폴더를 열고, **그 안의 파일과 폴더를 전부** 선택해서 업로드 화면에 끌어다 놓습니다.
@@ -32,10 +32,10 @@
 8. 저장소 위쪽 **Settings** → 왼쪽 메뉴의 **Pages**로 갑니다.
 9. **Build and deployment**의 **Source**를 **Deploy from a branch**로 두고,
    Branch를 **main**, 폴더를 **/(root)**로 고른 뒤 **Save**를 누릅니다.
-10. 길게는 10분쯤 기다린 뒤 `https://geurimmchae.github.io/portfolio/`에 들어가면 사이트가 보입니다.
+10. 길게는 10분쯤 기다린 뒤 `https://grimmchae.github.io/portfolio/`에 들어가면 사이트가 보입니다.
 
 > **링크 미리보기**: 카톡·인스타 등에 주소를 보내면 `images/og.jpg`(빨간 첫 화면)가 뜹니다.
-> 저장소 이름이나 아이디를 바꾸면 `index.html` 맨 위의 주소(`https://geurimmchae.github.io/portfolio/`)도 같이 고쳐야 미리보기가 나옵니다.
+> 저장소 이름이나 아이디를 바꾸면 `index.html` 맨 위의 주소(`https://grimmchae.github.io/portfolio/`)도 같이 고쳐야 미리보기가 나옵니다.
 
 > 한 번에 올릴 수 있는 파일은 100개, 파일 하나는 25MB까지입니다. 지금 사이트는 이 안에 들어갑니다.
 
