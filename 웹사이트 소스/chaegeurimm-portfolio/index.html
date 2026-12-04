@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>채그림 Chae Grimm</title>
+  <meta name="description" content="채그림(Chae Grimm) 회화 포트폴리오. 확인되기 전까지 현실이었던 믿음이 망상으로 뒤집히는 찰나를 그립니다.">
+  <meta name="theme-color" content="#A0112B">
+  <!-- 링크 미리보기 (카톡·인스타 등). 사이트 주소가 바뀌면 아래 주소 세 곳을 함께 고칩니다. -->
+  <link rel="canonical" href="https://grimmchae.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grimmchae.github.io/portfolio/">
+  <meta property="og:site_name" content="Chae Grimm">
+  <meta property="og:title" content="Chae Grimm">
+  <meta property="og:description" content="Artist portfolio · Painting">
+  <meta property="og:image" content="https://grimmchae.github.io/portfolio/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chae Grimm, Artist portfolio · Painting">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://grimmchae.github.io/portfolio/images/og.jpg">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cg-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-theme="base" class="at-cover">
+  <a class="skip" href="#intro" data-t="ui.skip">본문 바로가기</a>
+
+  <header class="bar" id="bar" data-theme="crimson">
+    <a class="bar__name" href="#top">Chae Grimm</a>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="#works" data-t="ui.nav.works">작품</a>
+      <a href="#series" data-t="ui.nav.series">시리즈</a>
+      <a href="#about" data-t="ui.nav.about">소개</a>
+      <a href="#cv" data-t="ui.nav.cv">이력</a>
+      <a href="#press" data-t="ui.nav.press">기사</a>
+      <a href="#contact" data-t="ui.nav.contact">연락처</a>
+    </nav>
+    <div class="lang" role="group" data-t-attr="aria-label:ui.language" aria-label="언어">
+      <button type="button" data-lang="ko" lang="ko"><span class="lang__full">한국어</span><span class="lang__short" aria-hidden="true">한</span></button>
+      <button type="button" data-lang="en" lang="en"><span class="lang__full">English</span><span class="lang__short" aria-hidden="true">EN</span></button>
+      <button type="button" data-lang="ja" lang="ja"><span class="lang__full">日本語</span><span class="lang__short" aria-hidden="true">日</span></button>
+      <button type="button" data-lang="zh" lang="zh-Hans"><span class="lang__full">中文</span><span class="lang__short" aria-hidden="true">中</span></button>
+    </div>
+    <button type="button" class="bar__menu" aria-expanded="false" aria-controls="menu" data-t="ui.menu">메뉴</button>
+  </header>
+
+  <div class="menu" id="menu" data-theme="crimson" hidden>
+    <nav class="menu__nav" aria-label="Main">
+      <a href="#works" data-t="ui.nav.works">작품</a>
+      <a href="#series" data-t="ui.nav.series">시리즈</a>
+      <a href="#about" data-t="ui.nav.about">소개</a>
+      <a href="#cv" data-t="ui.nav.cv">이력</a>
+      <a href="#press" data-t="ui.nav.press">기사</a>
+      <a href="#contact" data-t="ui.nav.contact">연락처</a>
+    </nav>
+    <p class="menu__mail"><a class="js-mail" href="#"></a></p>
+  </div>
+
+  <main id="top">
+    <!-- 표지: 붉은 첫 페이지. 내리면 그 위로 반투명한 종이 같은 본문이 덮여 올라옵니다 -->
+    <!-- 표지: 붉은 첫 페이지 -->
+    <section class="cover" id="cover" data-theme="crimson">
+      <canvas class="cover__drift" aria-hidden="true"></canvas>
+      <div class="cover__paper">
+        <p class="cover__kind">Artist portfolio · Painting</p>
+        <div class="cover__text">
+          <h1 class="cover__name"><span class="cover__line"><span>Chae</span></span><span class="cover__line"><span>Grimm</span></span></h1>
+        </div>
+        <a class="cover__down" href="#intro"><span class="cover__pip" aria-hidden="true"></span><span data-t="ui.scroll"></span></a>
+      </div>
+    </section>
+
+    <div class="sheet">
+      <!-- 타이틀과 한 줄 소개 -->
+      <section class="intro" id="intro" data-tone="base">
+        <p class="intro__title" id="intro-title"></p>
+        <p class="intro__text" id="intro-text"></p>
+      </section>
+
+      <!-- 작품 -->
+      <section class="works" id="works" data-tone="base">
+        <h2 class="display">Works</h2>
+        <div id="works-list"></div>
+      </section>
+
+      <!-- 소개 -->
+      <section class="about" id="about" data-tone="base">
+        <h2 class="display">About</h2>
+        <div class="row">
+          <h3 class="label" data-t="ui.bio"></h3>
+          <div class="body readable" id="bio"></div>
+        </div>
+        <div class="row">
+          <h3 class="label" data-t="ui.statement"></h3>
+          <div class="body readable" id="statement"></div>
+        </div>
+      </section>
+
+      <!-- 이력 -->
+      <section class="cv" id="cv" data-tone="base">
+        <h2 class="display">Curriculum Vitae</h2>
+        <div id="cv-list"></div>
+      </section>
+
+      <!-- 기사 -->
+      <section class="press" id="press" data-tone="base">
+        <h2 class="display">Press</h2>
+        <ul class="press__list" id="press-list"></ul>
+      </section>
+
+      <!-- 연락처 -->
+      <section class="contact" id="contact" data-tone="crimson" data-theme="crimson" data-dot>
+        <h2 class="display">Contact</h2>
+        <div class="contact__grid">
+          <dl class="contact__list">
+            <div>
+              <dt data-t="ui.email"></dt>
+              <dd><a class="js-mail contact__link" href="#"></a></dd>
+            </div>
+            <div>
+              <dt data-t="ui.instagram"></dt>
+              <dd><a class="js-insta contact__link" href="#" target="_blank" rel="noopener"></a></dd>
+            </div>
+          </dl>
+          <form class="form" id="contact-form" novalidate>
+            <p class="form__lead" data-t="ui.form.lead"></p>
+            <label class="form__field"><span data-t="ui.form.name"></span><input name="name" type="text" autocomplete="name" required></label>
+            <label class="form__field"><span data-t="ui.form.email"></span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="form__field"><span data-t="ui.form.message"></span><textarea name="message" rows="5" required></textarea></label>
+            <input class="form__hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form__actions">
+              <button class="form__send" type="submit" data-t="ui.form.send"></button>
+              <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+            <a class="form__mail" id="form-mail" href="#" hidden data-t="ui.form.openMail"></a>
+          </form>
+        </div>
+        <footer class="foot">
+          <p><span class="js-copy"></span> <span data-t="ui.rights"></span></p>
+        </footer>
+        </section>
+    </div>
+
+    <!-- 시리즈: 평소에는 숨어 있고, 상단 메뉴의 '시리즈'를 눌러야만 보입니다 -->
+    <section class="series" id="series" data-tone="base" hidden>
+      <h2 class="display">Series</h2>
+      <div id="series-list"></div>
+    </section>
+  </main>
+
+  <!-- 작품 자세히 보기 -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title" tabindex="-1">
+    <div class="viewer__top">
+      <p class="viewer__count" id="viewer-count"></p>
+      <button type="button" class="viewer__btn" id="viewer-close" data-t="ui.close"></button>
+    </div>
+    <div class="viewer__stage" id="viewer-stage">
+      <img id="viewer-img" alt="" decoding="async">
+    </div>
+    <div class="viewer__info">
+      <h2 class="viewer__title" id="viewer-title"></h2>
+      <p class="viewer__local" id="viewer-local"></p>
+      <dl class="viewer__meta">
+        <div><dt data-t="ui.medium"></dt><dd id="viewer-medium"></dd></div>
+        <div><dt data-t="ui.size"></dt><dd id="viewer-size"></dd></div>
+        <div><dt data-t="ui.year"></dt><dd id="viewer-year"></dd></div>
+      </dl>
+      <a class="viewer__full" id="viewer-full" href="#" target="_blank" rel="noopener" data-t="ui.full"></a>
+    </div>
+    <div class="viewer__nav">
+      <button type="button" class="viewer__btn" id="viewer-prev" data-t="ui.prev"></button>
+      <button type="button" class="viewer__btn" id="viewer-next" data-t="ui.next"></button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">이 사이트는 자바스크립트를 켜야 볼 수 있습니다. Please enable JavaScript to view this site.</p>
+  </noscript>
+
+  <span class="dot" id="dot" aria-hidden="true"></span>
+
+  <script src="content.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
