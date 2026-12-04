@@ -81,12 +81,8 @@
     if (longest >= 55) return 'M';
     return 'S';
   }
-  function imgSet(w) {
-    var r = w.ratio || 1;
-    var tw = Math.round(r >= 1 ? 1200 : 1200 * r);
-    var fw = Math.round(r >= 1 ? 2400 : 2400 * r);
-    return 'images/thumbs/' + w.image + ' ' + tw + 'w, images/works/' + w.image + ' ' + fw + 'w';
-  }
+  // 작품 사진은 원본 파일을 그대로 씁니다 (줄이거나 다시 저장하지 않음 → 화질·색·HDR 그대로)
+  function srcOf(w) { return 'images/works/' + w.image; }
   // 캡션: 제목은 고른 언어로, 아래 줄은 영어로 (90.9x145.4cm · Mixed Media · 2026)
   function metaLine(w) { return [w.size, en(w.medium), w.year].filter(Boolean).join(' · '); }
   function altText(w) { return tx(S.name) + ', ' + tx(w.title) + ', ' + [w.size, tx(w.medium), w.year].filter(Boolean).join(', '); }
@@ -99,17 +95,12 @@
   };
 
   function makeImage(w, sizes, eager) {
-    var img = el('img', 'piece__img', { alt: '', decoding: 'async', sizes: sizes });
+    var img = el('img', 'piece__img', { alt: '', decoding: 'async' });
     if (eager) img.setAttribute('fetchpriority', 'high');
+    else img.setAttribute('loading', 'lazy');   // 화면에 가까워질 때 불러옴 (휴대폰 데이터 절약)
     var done = function () { img.classList.add('is-loaded'); };
     img.addEventListener('load', done);
-    img.addEventListener('error', function onErr() {
-      img.removeEventListener('error', onErr);
-      img.removeAttribute('srcset');
-      img.src = 'images/works/' + w.image;   // 작은 사진이 없으면 큰 사진을 씁니다.
-    });
-    img.srcset = imgSet(w);
-    img.src = 'images/thumbs/' + w.image;
+    img.src = srcOf(w);
     if (img.complete && img.naturalWidth) done();
     if (!w.ratio) {
       img.addEventListener('load', function () {
@@ -200,7 +191,7 @@
     bindLines($('#intro-text'), function () { return sentences(tx(S.intro.text)); });
 
     var list = $('#works-list');
-    ALL.forEach(function (w) { list.appendChild(makePiece(w, false)); });
+    ALL.forEach(function (w, i) { list.appendChild(makePiece(w, i === 0)); });
 
     var sl = $('#series-list');
     if (sl) SERIES.forEach(function (g) {
@@ -587,16 +578,11 @@
     $('#viewer-full').href = 'images/works/' + w.image;
     vImg.alt = altText(w);
 
-    var token = ++loadToken;
-    vImg.src = 'images/thumbs/' + w.image;
-    var full = new Image();
-    full.onload = function () { if (token === loadToken) vImg.src = full.src; };
-    full.src = 'images/works/' + w.image;
-    vImg.onerror = function () { vImg.onerror = null; vImg.src = 'images/works/' + w.image; };
+    vImg.src = srcOf(w);
 
     [current - 1, current + 1].forEach(function (i) {
       var n = LIST[(i + LIST.length) % LIST.length];
-      (new Image()).src = 'images/thumbs/' + n.image;
+      (new Image()).src = srcOf(n);
     });
   }
 
